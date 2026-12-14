@@ -1,0 +1,145 @@
+/* ============================================================
+   Theme variables — Calculator (new themes)
+   Each theme overrides via [data-theme='<name>'] on <html>.
+   dark / light remain defined in App.css.
+   ============================================================ */
+
+/* ── Tokyo Night ── */
+html[data-theme='tokyo-night'] {
+  --bg-gradient: linear-gradient(135deg, #1a1b26 0%, #16161e 100%);
+  --container-bg: rgba(22, 22, 30, 0.85);
+  --container-border: rgba(255, 255, 255, 0.1);
+  --text-primary: #c0caf5;
+  --text-secondary: #a9b1d6;
+  --display-bg: rgba(15, 15, 22, 0.7);
+  --btn-number-bg: rgba(45, 45, 60, 0.7);
+  --btn-number-hover: rgba(55, 55, 75, 0.85);
+  --btn-number-text: #c0caf5;
+  --btn-operator-bg: #7aa2f7;
+  --btn-operator-hover: #5e81d9;
+  --btn-operator-text: #ffffff;
+  --btn-action-bg: rgba(80, 80, 100, 0.5);
+  --btn-action-hover: rgba(100, 100, 125, 0.65);
+  --btn-action-text: #c0caf5;
+  --btn-sci-bg: rgba(122, 162, 247, 0.15);
+  --btn-sci-hover: rgba(122, 162, 247, 0.25);
+  --btn-sci-text: #bb9af7;
+  --btn-equals-bg: #1abc9c;
+  --btn-equals-hover: #16a085;
+  --btn-equals-text: #ffffff;
+  --sidebar-bg: rgba(15, 15, 22, 0.9);
+  --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4),
+    0 10px 10px -5px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Catppuccin Mocha ── */
+html[data-theme='catppuccin-mocha'] {
+  --bg-gradient: linear-gradient(135deg, #1e1e2e 0%, #181825 100%);
+  --container-bg: rgba(30, 30, 46, 0.85);
+  --container-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #cdd6f4;
+  --text-secondary: #bac2de;
+  --display-bg: rgba(24, 24, 37, 0.7);
+  --btn-number-bg: rgba(45, 45, 62, 0.7);
+  --btn-number-hover: rgba(60, 60, 80, 0.85);
+  --btn-number-text: #cdd6f4;
+  --btn-operator-bg: #89b4fa;
+  --btn-operator-hover: #74a3e6;
+  --btn-operator-text: #1e1e2e;
+  --btn-action-bg: rgba(80, 80, 100, 0.5);
+  --btn-action-hover: rgba(100, 100, 120, 0.65);
+  --btn-action-text: #cdd6f4;
+  --btn-sci-bg: rgba(137, 180, 250, 0.15);
+  --btn-sci-hover: rgba(137, 180, 250, 0.25);
+  --btn-sci-text: #cba6f7;
+  --btn-equals-bg: #a6e3a1;
+  --btn-equals-hover: #94e2a0;
+  --btn-equals-text: #1e1e2e;
+  --sidebar-bg: rgba(24, 24, 37, 0.9);
+  --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4),
+    0 10px 10px -5px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Catppuccin Latte ── */
+html[data-theme='catppuccin-latte'] {
+  --bg-gradient: linear-gradient(135deg, #eff1f5 0%, #e6e9ef 100%);
+  --container-bg: rgba(239, 241, 245, 0.85);
+  --container-border: rgba(0, 0, 0, 0.08);
+  --text-primary: #4c4f69;
+  --text-secondary: #6c6f85;
+  --display-bg: rgba(225, 228, 234, 0.9);
+  --btn-number-bg: rgba(214, 219, 229, 0.8);
+  --btn-number-hover: rgba(199, 205, 216, 1);
+  --btn-number-text: #4c4f69;
+  --btn-operator-bg: #1e66f5;
+  --btn-operator-hover: #1856c9;
+  --btn-operator-text: #ffffff;
+  --btn-action-bg: rgba(165, 171, 186, 0.6);
+  --btn-action-hover: rgba(145, 152, 168, 0.8);
+  --btn-action-text: #4c4f69;
+  --btn-sci-bg: rgba(30, 102, 245, 0.15);
+  --btn-sci-hover: rgba(30, 102, 245, 0.25);
+  --btn-sci-text: #1e66f5;
+  --btn-equals-bg: #40a02b;
+  --btn-equals-hover: #3c9e29;
+  --btn-equals-text: #ffffff;
+  --sidebar-bg: rgba(239, 241, 245, 0.95);
+  --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* ── Nord ── */
+html[data-theme='nord'] {
+  --bg-gradient: linear-gradient(135deg, #2e3440 0%, #3b4252 100%);
+  --container-bg: rgba(46, 52, 64, 0.85);
+  --container-border: rgba(216, 222, 233, 0.1);
+  --text-primary: #eceff4;
+  --text-secondary: #d8dee9;
+  --display-bg: rgba(59, 66, 82, 0.7);
+  --btn-number-bg: rgba(76, 86, 106, 0.7);
+  --btn-number-hover: rgba(94, 106, 130, 0.85);
+  --btn-number-text: #eceff4;
+  --btn-operator-bg: #88c0d0;
+  --btn-operator-hover: #81a1c1;
+  --btn-operator-text: #2e3440;
+  --btn-action-bg: rgba(94, 106, 130, 0.5);
+  --btn-action-hover: rgba(114, 128, 153, 0.65);
+  --btn-action-text: #eceff4;
+  --btn-sci-bg: rgba(136, 192, 208, 0.15);
+  --btn-sci-hover: rgba(136, 192, 208, 0.25);
+  --btn-sci-text: #b48ead;
+  --btn-equals-bg: #a3be8c;
+  --btn-equals-hover: #8fbcbb;
+  --btn-equals-text: #2e3440;
+  --sidebar-bg: rgba(59, 66, 82, 0.9);
+  --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4),
+    0 10px 10px -5px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Dracula ── */
+html[data-theme='dracula'] {
+  --bg-gradient: linear-gradient(135deg, #282a36 0%, #21222c 100%);
+  --container-bg: rgba(40, 42, 54, 0.85);
+  --container-border: rgba(255, 255, 255,  0.08);
+  --text-primary: #f8f8f2;
+  --text-secondary: #bd93f9;
+  --display-bg: rgba(33, 34, 44, 0.7);
+  --btn-number-bg: rgba(60, 62, 76, 0.7);
+  --btn-number-hover: rgba(80, 82, 96, 0.85);
+  --btn-number-text: #f8f8f2;
+  --btn-operator-bg: #bd93f9;
+  --btn-operator-hover: #b08aec;
+  --btn-operator-text: #f8f8f2;
+  --btn-action-bg: rgba(80, 82, 96, 0.5);
+  --btn-action-hover: rgba(100, 102, 116, 0.65);
+  --btn-action-text: #f8f8f2;
+  --btn-sci-bg: rgba(189, 147, 249, 0.15);
+  --btn-sci-hover: rgba(189, 147, 249, 0.25);
+  --btn-sci-text: #ff79c6;
+  --btn-equals-bg: #50fa7b;
+  --btn-equals-hover: #4cd471;
+  --btn-equals-text: #282a36;
+  --sidebar-bg: rgba(33, 34, 44, 0.9);
+  --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4),
+    0 10px 10px -5px rgba(0, 0, 0, 0.25);
+}

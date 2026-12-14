@@ -10,6 +10,16 @@ interface NavbarProps {
   historyCount: number;
 }
 
+const THEME_OPTIONS: Array<{ value: CalculatorTheme; label: string }> = [
+  { value: 'dark', label: 'Dark' },
+  { value: 'tokyo-night', label: 'Tokyo Night' },
+  { value: 'catppuccin-mocha', label: 'Catppuccin Mocha' },
+  { value: 'catppuccin-latte', label: 'Catppuccin Latte' },
+  { value: 'nord', label: 'Nord' },
+  { value: 'dracula', label: 'Dracula' },
+  { value: 'light', label: 'Light' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({
   mode,
   setMode,
@@ -39,19 +49,24 @@ export const Navbar: React.FC<NavbarProps> = ({
             Scientific
           </button>
         </div>
+        <select
+          className="theme-select"
+          value={theme}
+          onChange={(e) => setTheme(e.target.value as CalculatorTheme)}
+          title="Theme"
+        >
+          {THEME_OPTIONS.map((t) => (
+            <option key={t.value} value={t.value}>
+              {t.label}
+            </option>
+          ))}
+        </select>
         <button
           className="icon-btn history-toggle-btn"
           onClick={onToggleHistory}
           title="Toggle History"
         >
           🕒 <span className="badge">{historyCount}</span>
-        </button>
-        <button
-          className="icon-btn theme-toggle-btn"
-          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          title="Toggle Theme"
-        >
-          {theme === 'dark' ? '☀️' : '🌙'}
         </button>
       </div>
     </header>
