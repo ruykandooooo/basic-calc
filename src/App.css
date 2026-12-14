@@ -1,4 +1,4 @@
-:root {
+html[data-theme='dark'] {
   --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
   --container-bg: rgba(30, 41, 59, 0.75);
   --container-border: rgba(255, 255, 255, 0.1);
@@ -24,7 +24,7 @@
   --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
 }
 
-[data-theme='light'] {
+html[data-theme='light'] {
   --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
   --container-bg: rgba(255, 255, 255, 0.85);
   --container-border: rgba(0, 0, 0, 0.08);
@@ -145,6 +145,29 @@ body {
   background: var(--btn-operator-bg);
   color: var(--btn-operator-text);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.theme-select {
+  background: var(--display-bg);
+  border: 1px solid var(--container-border);
+  color: var(--text-primary);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.theme-select:hover {
+  border-color: var(--btn-operator-bg);
+}
+
+.theme-select option {
+  background: var(--container-bg);
+  color: var(--text-primary);
 }
 
 .icon-btn {

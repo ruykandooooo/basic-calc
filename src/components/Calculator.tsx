@@ -6,6 +6,20 @@ import { HistorySidebar } from './HistorySidebar';
 import type { CalculatorMode, CalculatorTheme, HistoryItem } from '../types/calculator';
 import { evaluateExpression } from '../utils/calculatorEngine';
 
+const THEME_STORAGE_KEY = 'calc-theme';
+
+const isValidTheme = (value: string): value is CalculatorTheme => {
+  return (
+    value === 'dark' ||
+    value === 'light' ||
+    value === 'tokyo-night' ||
+    value === 'catppuccin-mocha' ||
+    value === 'catppuccin-latte' ||
+    value === 'nord' ||
+    value === 'dracula'
+  );
+};
+
 export const Calculator: React.FC = () => {
   const [mode, setMode] = useState<CalculatorMode>('standard');
   const [theme, setTheme] = useState<CalculatorTheme>('dark');
@@ -16,11 +30,39 @@ export const Calculator: React.FC = () => {
   const [isHistoryOpen, setIsHistoryOpen] = useState<boolean>(false);
   const [angleMode, setAngleMode] = useState<'deg' | 'rad'>('deg');
   const [isNewInput, setIsNewInput] = useState<boolean>(false);
+  const [themeReady, setThemeReady] = useState<boolean>(false);
 
-  // Apply theme class to document body or container
+  // Load persisted theme on mount, then apply it to <html>
   useEffect(() => {
+    let saved: CalculatorTheme | null = null;
+    if (typeof localStorage !== 'undefined') {
+      try {
+        const raw = localStorage.getItem(THEME_STORAGE_KEY);
+        if (raw && isValidTheme(raw)) {
+          saved = raw;
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
+    const initial = saved ?? 'dark';
+    document.documentElement.setAttribute('data-theme', initial);
+    setTheme(initial);
+    setThemeReady(true);
+  }, []);
+
+  // Persist theme whenever it changes
+  useEffect(() => {
+    if (!themeReady) return;
+    if (typeof localStorage !== 'undefined') {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch {
+        // ignore storage errors
+      }
+    }
     document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
+  }, [theme, themeReady]);
 
   const handleButtonClick = useCallback((val: string) => {
     if (val === 'AC') {
@@ -133,6 +175,11 @@ export const Calculator: React.FC = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleButtonClick]);
+
+  // Guard render until theme is resolved (prevents flash of wrong theme)
+  if (!themeReady) {
+    return null;
+  }
 
   return (
     <div className={`calculator-wrapper ${theme}`}>
